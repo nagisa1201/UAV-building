@@ -1,8 +1,8 @@
 {
-    "name": "driverLogic-container",
+    "name": "Jetson driver ARM64",
     "dockerComposeFile": "docker-compose.yml",
-    "service": "driverLogic-service",
-    "workspaceFolder": "/home/Elaina/ros2_ws",
+    "service": "driver-arm-service",
+    "workspaceFolder": "/home/nagisa/ros2_ws",
     "shutdownAction": "stopCompose",
     "customizations": {
         "vscode": {
@@ -27,5 +27,7 @@
         "jetbrains": {
             "extensions": []
         }
-    }
+    },
+    "remoteUser": "nagisa",
+    "postCreateCommand": "/usr/local/bin/driver-entrypoint bash -c \"colcon build --symlink-install --packages-select my_driver --cmake-args -DBUILD_TESTING=OFF\""
 }

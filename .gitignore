@@ -1,0 +1,6 @@
+# ROS 2 / colcon generated files (build separately on each architecture)
+/build/
+/install/
+/log/
+__pycache__/
+*.pyc

@@ -1,0 +1,12 @@
+# 保留原有彩色流模式；完整深度/IMU 验证使用 realsense_full.yaml。
+# 由官方 rs_launch.py 读取，不需要 ros__parameters 包装。
+align_depth.enable: false #对齐深度图到彩色图
+gyro_fps: 200 #陀螺仪频率
+accel_fps: 100 #加速度计频率
+unite_imu_method: 1 # copy；2 才是 linear_interpolation
+enable_accel: false #使能加速度计
+enable_gyro: false #使能陀螺仪
+enable_sync: false  #使能同步
+enable_depth: false #使能深度图
+# rgb_camera.color_profile: 640x480x60 #彩色图分辨率和频率
+rgb_camera.color_profile: 848x480x60

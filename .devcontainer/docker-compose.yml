@@ -2,7 +2,7 @@ name: driver
 
 # 1. 定义公共环境变量 (Map 格式)
 x-common-env: &common_env
-  DISPLAY: ${DISPLAY}
+  DISPLAY: ${DISPLAY:-}
   NVIDIA_VISIBLE_DEVICES: all
   NVIDIA_DRIVER_CAPABILITIES: all
   OMP_WAIT_POLICY: passive
@@ -23,20 +23,20 @@ x-common: &common
 services:
   driver-arm-service:
     image: nagisa1201/commonly:ros2-humble-arm-driver-v1.0
+    platform: linux/arm64
     container_name: driver_arm_container_dev
     <<: *common
     environment:
       <<: *common_env # 这里会把公共变量展开到这一层
-      PYTHONPATH: /home/nagisa/ros2_ws/src:$$PYTHONPATH # 注意：使用 $$ 避免 Compose 报错
     volumes:
       - /tmp/.X11-unix:/tmp/.X11-unix
-      - driver_arm_volume:/home/nagisa/ros2_ws
+      - ../:/home/nagisa/ros2_ws
       - /var/run/docker.sock:/var/run/docker.sock
       - /dev:/dev
     working_dir: "/home/nagisa/ros2_ws"
     entrypoint:
+      - /usr/local/bin/driver-entrypoint
       - /bin/bash
-      - -i
       - -c
       - |
         if pgrep -x 'rmw_zenohd' >/dev/null; then
@@ -46,11 +46,3 @@ services:
           echo '[zenoh] starting rmw_zenohd...'
           exec ros2 run rmw_zenoh_cpp rmw_zenohd
         fi
-volumes:
-  driver_arm_volume:
-    driver: local
-    driver_opts:
-      type: none
-      device: ./..
-      o: bind
-    name: driver_arm_volume
